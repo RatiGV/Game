@@ -25,10 +25,9 @@ try {
   console.error(`Not a valid URL: ${gameUrl}`);
   process.exit(1);
 }
-const escapeHtml = (text) => text.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const qrSvg = await QRCode.toString(gameUrl, { type: "svg", errorCorrectionLevel: "Q", margin: 1, color: { dark: "#000000", light: "#ffffff" } });
 const template = await readFile(`${bannerDir}template.html`, "utf8");
-const html = template.replace("{{QR_SVG}}", qrSvg).replace("{{URL}}", escapeHtml(gameUrl.replace(/^https?:\/\//, "")));
+const html = template.replace("{{QR_SVG}}", qrSvg);
 await writeFile(`${bannerDir}banner.html`, html);
 await writeFile(`${bannerDir}qr.svg`, qrSvg);
 const { chromium } = require("playwright");

@@ -65,6 +65,8 @@ Printable banner with a QR code to the game, in `banner/`:
 - `banner-9x13-bleed.pdf` - 96 x 136 mm with 3 mm bleed, for print shops
 - `banner-9x13.png` - 90 x 130 mm at 300 dpi
 
+The banner shows no link text, only the QR code.
+
 The QR points to `https://ratigv.github.io/Game/memorygame/` (GitHub Pages). To point it somewhere else, rebuild:
 
 ```bash

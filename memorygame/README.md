@@ -57,6 +57,16 @@ Edit `src/config/cards.js` only. Each entry needs a unique `pairId`, a `label` (
 - `?resetLeaderboard=1` wipes the leaderboard
 - or set `devSeed: true` in `src/config/app.js`
 
+## Hosting on smartacademy.ge
+
+The repository is deployed with cPanel Git Version Control into `games/` next to the Laravel app, but only `public/` is web-visible. A symlink exposes just the game (not `.git`), so "Update from Remote" keeps it current:
+
+```bash
+mkdir -p public/games && ln -s ../../games/memorygame public/games/memorygame
+```
+
+Run it from the Laravel project root. The game is then served at https://smartacademy.ge/games/memorygame/.
+
 ## Table banners (9 x 13 cm portrait, 13 x 9 cm and 12.5 x 9 cm landscape)
 
 Printable banners with a QR code to the game, in `banner/`:
@@ -67,7 +77,7 @@ Printable banners with a QR code to the game, in `banner/`:
 
 The banners show no link text, only the QR code. Designs: `banner/template.html` (portrait) and `banner/template-landscape.html` (landscape, both sizes).
 
-The QR points to `https://ratigv.github.io/Game/memorygame/` (GitHub Pages). To point it somewhere else, rebuild:
+The QR points to `https://smartacademy.ge/games/memorygame/`. To point it somewhere else, rebuild:
 
 ```bash
 npm install

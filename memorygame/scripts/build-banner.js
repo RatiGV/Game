@@ -13,7 +13,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import QRCode from "qrcode";
-const DEFAULT_URL = "https://ratigv.github.io/Game/memorygame/";
+const DEFAULT_URL = "https://smartacademy.ge/games/memorygame/";
 const require = createRequire(import.meta.url);
 const bannerDir = fileURLToPath(new URL("../banner/", import.meta.url));
 const urlArg = process.argv.find((arg) => arg.startsWith("--url="));

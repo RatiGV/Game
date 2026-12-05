@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8">
+  <title>მეხსიერება - ბანერი 9x13</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@500;700;800;900&display=block" rel="stylesheet">
+  <style>
+    /* Trim size 90 x 130 mm. The sheet adds 3 mm bleed on every side (96 x 136 mm). */
+    @page { size: var(--page-w) var(--page-h); margin: 0; }
+    :root {
+      --bleed: 3mm;
+      --page-w: 96mm;
+      --page-h: 136mm;
+      --offset: 0mm;
+      --bg: #1b1230;
+      --bg-2: #33205c;
+      --pink: #f0386b;
+      --pink-soft: #f58fb3;
+      --yellow: #f6d83b;
+      --ink: #fff7f0;
+    }
+    html.trim { --page-w: 90mm; --page-h: 130mm; --offset: -3mm; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; width: var(--page-w); height: var(--page-h); overflow: hidden; }
+    body { font-family: "Noto Sans Georgian", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sheet {
+      position: relative;
+      width: 96mm;
+      height: 136mm;
+      margin: var(--offset) 0 0 var(--offset);
+      background: radial-gradient(120% 80% at 50% 0%, var(--bg-2) 0%, var(--bg) 62%);
+      overflow: hidden;
+    }
+    .stars { position: absolute; inset: 0; }
+    .stars span { position: absolute; color: var(--yellow); line-height: 1; }
+    .trim-area {
+      position: absolute;
+      inset: var(--bleed);
+      padding: 7mm 6mm 6mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .eyebrow {
+      font-size: 2.6mm;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--yellow);
+    }
+    .title {
+      margin: 1.2mm 0 0;
+      font-size: 11.6mm;
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--pink-soft);
+      text-shadow: 0.7mm 0.7mm 0 var(--pink), 1.4mm 1.4mm 0 rgba(0, 0, 0, 0.3);
+    }
+    .subtitle {
+      margin: 1.5mm 0 0;
+      font-size: 3.9mm;
+      font-weight: 700;
+      color: rgba(255, 247, 240, 0.85);
+    }
+    .fan {
+      position: relative;
+      width: 62mm;
+      height: 21mm;
+      margin-top: 4mm;
+    }
+    .fan img {
+      position: absolute;
+      top: 1mm;
+      width: 19mm;
+      height: 19mm;
+      border-radius: 2.2mm;
+      object-fit: cover;
+      box-shadow: 0 0 0 0.6mm #fff, 0 1.2mm 2.4mm rgba(0, 0, 0, 0.45);
+    }
+    .fan img:nth-child(1) { left: 0; transform: rotate(-12deg); top: 2.2mm; }
+    .fan img:nth-child(2) { left: 14.5mm; transform: rotate(-4deg); }
+    .fan img:nth-child(3) { left: 28.5mm; transform: rotate(5deg); }
+    .fan img:nth-child(4) { left: 43mm; transform: rotate(13deg); top: 2.2mm; }
+    .qr-card {
+      margin-top: 6mm;
+      padding: 3mm;
+      background: #fff;
+      border-radius: 4mm;
+      box-shadow: 0 0 0 1mm var(--pink), 0 2mm 5mm rgba(0, 0, 0, 0.45);
+    }
+    .qr-card svg { display: block; width: 40mm; height: 40mm; }
+    .cta {
+      margin-top: 4.5mm;
+      font-size: 5.6mm;
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--yellow);
+    }
+    .cta-sub {
+      margin-top: 1.3mm;
+      font-size: 3.1mm;
+      font-weight: 700;
+      color: rgba(255, 247, 240, 0.85);
+    }
+    .url {
+      margin-top: auto;
+      font-size: 2.3mm;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: rgba(255, 247, 240, 0.6);
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="stars" aria-hidden="true">
+      <span style="left:8mm;top:11mm;font-size:4mm">✦</span>
+      <span style="left:84mm;top:16mm;font-size:3mm">✦</span>
+      <span style="left:12mm;top:78mm;font-size:2.4mm;color:#f58fb3">✦</span>
+      <span style="left:82mm;top:70mm;font-size:4.5mm">✦</span>
+      <span style="left:8mm;top:125mm;font-size:3mm">✦</span>
+      <span style="left:85mm;top:124mm;font-size:2.4mm;color:#f58fb3">✦</span>
+    </div>
+    <div class="trim-area">
+      <div class="eyebrow">24 ბარათი · 12 წყვილი · 60 წამი</div>
+      <h1 class="title">მეხსიერება</h1>
+      <p class="subtitle">იპოვე ყველა წყვილი ერთ წუთში!</p>
+      <div class="fan" aria-hidden="true">
+        <img src="../assets/cards/06.png" alt="">
+        <img src="../assets/cards/04.png" alt="">
+        <img src="../assets/cards/03.png" alt="">
+        <img src="../assets/cards/12.png" alt="">
+      </div>
+      <div class="qr-card">{{QR_SVG}}</div>
+      <div class="cta">დაასკანერე და ითამაშე</div>
+      <div class="cta-sub">მოხვდი ტოპ 10-ში!</div>
+      <div class="url">{{URL}}</div>
+    </div>
+  </div>
+</body>
+</html>

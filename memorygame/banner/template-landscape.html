@@ -5,7 +5,7 @@
   <title>მეხსიერება - ბანერი {{TRIM_W}}x{{TRIM_H}} მმ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@500;700;800;900&display=block" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Noto+Sans+Georgian:wght@500;700;800;900&display=block" rel="stylesheet">
   <style>
     /* Landscape. Trim size comes from the build script; the sheet adds 3 mm bleed on every side. */
     @page { size: var(--page-w) var(--page-h); margin: 0; }
@@ -40,15 +40,19 @@
     .trim-area {
       position: absolute;
       inset: var(--bleed);
-      padding: 6mm 7mm;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 5mm;
+      justify-content: center;
+    }
+    .content {
+      display: flex;
+      align-items: center;
+      gap: 7mm;
+      transform: scale(0.95);
+      transform-origin: center center;
     }
     .info {
-      flex: 1;
-      min-width: 0;
+      flex: none;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -56,8 +60,10 @@
     }
     .title {
       margin: 0;
-      font-size: 9.6mm;
-      font-weight: 900;
+      font-family: "Fredoka", "Noto Sans Georgian", sans-serif;
+      font-size: 10.4mm;
+      font-weight: 700;
+      white-space: nowrap;
       line-height: 1.05;
       color: var(--pink-soft);
       text-shadow: 0.6mm 0.6mm 0 var(--pink), 1.2mm 1.2mm 0 rgba(0, 0, 0, 0.3);
@@ -123,8 +129,9 @@
       <span style="right:6mm;top:86mm;font-size:2.6mm;color:#f58fb3">✦</span>
     </div>
     <div class="trim-area">
+      <div class="content">
       <div class="info">
-        <h1 class="title">მეხსიერება</h1>
+        <h1 class="title">Memory Game</h1>
         <p class="subtitle">იპოვე ყველა წყვილი ერთ წუთში!</p>
         <div class="fan" aria-hidden="true">
           <img src="../assets/cards/06.png" alt="">
@@ -136,6 +143,7 @@
         <div class="cta-sub">მოხვდი ტოპ 10-ში!</div>
       </div>
       <div class="qr-card">{{QR_SVG}}</div>
+      </div>
     </div>
   </div>
 </body>

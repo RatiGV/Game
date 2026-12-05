@@ -296,7 +296,7 @@ body {
   align-self: stretch;
 }
 .game {
-  --cols: 6;
+  --cols: 4;
   --rows: 4;
   width: min(100%, calc((100dvh - var(--hud-h) - 2 * var(--page-pad) - var(--gap)) * var(--cols) / var(--rows)));
   margin-inline: auto;
@@ -558,11 +558,11 @@ body {
   gap: 12px;
   margin-bottom: 24px;
 }
-/* ---------- Mobile / tablet: 4 x 6 ---------- */
+/* ---------- Mobile / tablet: 4 x 4 ---------- */
 @media (max-width: 1024px) {
   .game {
     --cols: 4;
-    --rows: 6;
+    --rows: 4;
   }
 }
 @media (max-width: 520px) {

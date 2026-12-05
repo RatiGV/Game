@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
 import { CARD_MANIFEST } from "../src/config/cards.js";
+import { PAIR_COUNT } from "../src/game/constants.js";
 import { GameController, GameStatus } from "../src/game/controller.js";
 import { createDeck, validateManifest } from "../src/game/deck.js";
 import { normalizePlayerName } from "../src/game/playerName.js";
@@ -64,20 +65,21 @@ describe("player name", () => {
   });
 });
 describe("deck", () => {
-  it("manifest has exactly 12 unique pairs", () => {
+  it("manifest has exactly PAIR_COUNT (8) unique pairs", () => {
+    assert.equal(CARD_MANIFEST.length, PAIR_COUNT);
     assert.equal(validateManifest(CARD_MANIFEST, { warn: () => assert.fail("unexpected warning") }), true);
   });
-  it("warns when the manifest is not 12 unique pairs", () => {
+  it("warns when the manifest is not PAIR_COUNT unique pairs", () => {
     const warnings = [];
     const logger = { warn: (msg) => warnings.push(msg) };
-    assert.equal(validateManifest(CARD_MANIFEST.slice(0, 11), logger), false);
-    assert.equal(validateManifest([...CARD_MANIFEST.slice(0, 11), CARD_MANIFEST[0]], logger), false);
+    assert.equal(validateManifest(CARD_MANIFEST.slice(0, PAIR_COUNT - 1), logger), false);
+    assert.equal(validateManifest([...CARD_MANIFEST.slice(0, PAIR_COUNT - 1), CARD_MANIFEST[0]], logger), false);
     assert.equal(warnings.length, 2);
   });
-  it("creates 24 face-down instances, two per pair, unique ids", () => {
+  it("creates 2 x PAIR_COUNT face-down instances, two per pair, unique ids", () => {
     const deck = createDeck(CARD_MANIFEST);
-    assert.equal(deck.length, 24);
-    assert.equal(new Set(deck.map((c) => c.instanceId)).size, 24);
+    assert.equal(deck.length, PAIR_COUNT * 2);
+    assert.equal(new Set(deck.map((c) => c.instanceId)).size, PAIR_COUNT * 2);
     for (const def of CARD_MANIFEST) {
       assert.equal(deck.filter((c) => c.pairId === def.pairId).length, 2);
     }
@@ -100,12 +102,12 @@ describe("GameController", () => {
     assert.equal(result.ok, false);
     assert.equal(h.controller.getState().status, GameStatus.IDLE);
   });
-  it("start shuffles 24 cards and enters playing", () => {
+  it("start shuffles 2 x PAIR_COUNT cards and enters playing", () => {
     assert.equal(h.controller.start(" Nino ").ok, true);
     const state = h.controller.getState();
     assert.equal(state.status, GameStatus.PLAYING);
     assert.equal(state.playerName, "Nino");
-    assert.equal(state.cards.length, 24);
+    assert.equal(state.cards.length, PAIR_COUNT * 2);
     assert.equal(state.remainingMs, 60000);
   });
   it("a matching pair stays face-up and unlocks immediately", () => {
@@ -151,16 +153,16 @@ describe("GameController", () => {
     assert.equal(h.controller.flip(b), false);
     assert.equal(h.controller.getState().matchedPairs, 1);
   });
-  it("matching the 12th pair at 59.9s wins and freezes the timer", () => {
+  it("matching the last pair at 59.9s wins and freezes the timer", () => {
     h.controller.start("Nino");
     const pairs = pairsOf(h.controller.getState());
-    for (const [a, b] of pairs.slice(0, 11)) {
+    for (const [a, b] of pairs.slice(0, -1)) {
       h.controller.flip(a);
       h.controller.flip(b);
     }
     h.advance(59900);
     assert.equal(h.controller.getState().status, GameStatus.PLAYING);
-    const [a, b] = pairs[11];
+    const [a, b] = pairs.at(-1);
     h.controller.flip(a);
     h.controller.flip(b);
     const state = h.controller.getState();

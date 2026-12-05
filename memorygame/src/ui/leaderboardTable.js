@@ -47,7 +47,11 @@ export function renderLeaderboard(tbody, view, emptyEl) {
     rows.push(...view.aroundUser.map(row));
   }
   tbody.replaceChildren(...rows);
-  if (emptyEl) emptyEl.hidden = view.topTen.length > 0;
+  if (emptyEl) {
+    if (emptyEl.dataset.defaultText === undefined) emptyEl.dataset.defaultText = emptyEl.textContent;
+    emptyEl.textContent = view.loadFailed ? "რეიტინგი ვერ ჩაიტვირთა. სცადე მოგვიანებით." : emptyEl.dataset.defaultText;
+    emptyEl.hidden = view.topTen.length > 0;
+  }
   const table = tbody.closest("table");
   if (table) table.hidden = view.topTen.length === 0;
 }

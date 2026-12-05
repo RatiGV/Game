@@ -50,7 +50,7 @@ function createCardElement(card, backImageUrl) {
   return button;
 }
 /**
- * Game screen: HUD, right-to-left shrinking timer bar and the 24-card board.
+ * Game screen: HUD, right-to-left shrinking timer bar and the card board.
  * @param {HTMLElement} root
  * @param {{ backImageUrl?: string, durationMs: number, onFlip: (id: string) => void, readRemainingMs: () => number }} options
  */

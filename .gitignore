@@ -1,3 +1,6 @@
 node_modules/
 .DS_Store
 *.log
+memorygame/api/data/*.json
+memorygame/api/data/*.lock
+memorygame/api/data/*.tmp

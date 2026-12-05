@@ -7,7 +7,7 @@ import { createGameView } from "./ui/gameView.js";
 import { createResultView } from "./ui/resultView.js";
 import { createStartView } from "./ui/startView.js";
 const RESULT_DELAY_MS = 700;
-const EMPTY_VIEW = buildLeaderboardView([], null);
+const LOAD_FAILED_VIEW = { ...buildLeaderboardView([], null), loadFailed: true };
 validateManifest(CARD_MANIFEST);
 for (const url of [...CARD_MANIFEST.map((card) => card.imageUrl), CARD_BACK_IMAGE_URL]) {
   if (url) new Image().src = url;
@@ -43,7 +43,7 @@ async function loadView(currentEntryId = null) {
     return await leaderboard.getView(currentEntryId);
   } catch (error) {
     console.error("[memorygame] Could not load the leaderboard.", error);
-    return EMPTY_VIEW;
+    return LOAD_FAILED_VIEW;
   }
 }
 async function refreshStartLeaderboard() {

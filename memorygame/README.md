@@ -59,13 +59,11 @@ Edit `src/config/cards.js` only. Each entry needs a unique `pairId`, a `label` (
 
 ## Hosting on smartacademy.ge
 
-The repository is deployed with cPanel Git Version Control into `games/` next to the Laravel app, but only `public/` is web-visible. A symlink exposes just the game (not `.git`), so "Update from Remote" keeps it current:
+The repository is deployed with cPanel Git Version Control into `public_html/games/`, so the game is served at https://smartacademy.ge/games/memorygame/. If it returns 404, check that `games/` and its subfolders are readable by the web server (folders `755`, files `644`), the same as other static folders such as `photobooth/`:
 
 ```bash
-mkdir -p public/games && ln -s ../../games/memorygame public/games/memorygame
+chmod 755 games && find games/memorygame -type d -exec chmod 755 {} + && find games/memorygame -type f -exec chmod 644 {} +
 ```
-
-Run it from the Laravel project root. The game is then served at https://smartacademy.ge/games/memorygame/.
 
 ## Table banners (9 x 13 cm portrait, 13 x 9 cm and 12.5 x 9 cm landscape)
 

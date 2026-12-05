@@ -57,15 +57,15 @@ Edit `src/config/cards.js` only. Each entry needs a unique `pairId`, a `label` (
 - `?resetLeaderboard=1` wipes the leaderboard
 - or set `devSeed: true` in `src/config/app.js`
 
-## Table banner (9 x 13 cm)
+## Table banners (9 x 13 cm portrait, 13 x 9 cm landscape)
 
-Printable banner with a QR code to the game, in `banner/`:
+Printable banners with a QR code to the game, in `banner/`:
 
-- `banner-9x13.pdf` - exact 90 x 130 mm, for home or photo printing (print at 100% / "actual size")
-- `banner-9x13-bleed.pdf` - 96 x 136 mm with 3 mm bleed, for print shops
-- `banner-9x13.png` - 90 x 130 mm at 300 dpi
+- `banner-9x13.pdf` / `banner-13x9.pdf` - exact trim size, for home or photo printing (print at 100% / "actual size")
+- `banner-9x13-bleed.pdf` / `banner-13x9-bleed.pdf` - with 3 mm bleed, for print shops
+- `banner-9x13.png` / `banner-13x9.png` - trim size at 300 dpi
 
-The banner shows no link text, only the QR code.
+The banners show no link text, only the QR code. Designs: `banner/template.html` (portrait) and `banner/template-landscape.html` (landscape).
 
 The QR points to `https://ratigv.github.io/Game/memorygame/` (GitHub Pages). To point it somewhere else, rebuild:
 
@@ -74,7 +74,7 @@ npm install
 npm run banner -- --url=https://your-domain.ge/memorygame/
 ```
 
-Edit `banner/template.html` to change the design. The build needs Playwright with Chromium.
+The build needs Playwright with Chromium.
 
 ## Notes
 

@@ -3,11 +3,10 @@
 //   npm run banner                                  (uses the default URL below)
 //   npm run banner -- --url=https://example.com/memorygame/
 //
-// Outputs in banner/:
-//   banner-9x13.pdf        exact trim size 90 x 130 mm (home / photo printing)
-//   banner-9x13-bleed.pdf  96 x 136 mm with 3 mm bleed (print shops)
-//   banner-9x13.png        90 x 130 mm at 300 dpi
-//   banner.html            the rendered source
+// Outputs in banner/, for portrait (9x13) and landscape (13x9):
+//   banner-9x13.pdf / banner-13x9.pdf              exact trim size (home / photo printing)
+//   banner-9x13-bleed.pdf / banner-13x9-bleed.pdf  with 3 mm bleed (print shops)
+//   banner-9x13.png / banner-13x9.png              trim size at 300 dpi
 //
 // Needs the `qrcode` dev dependency (npm install) and Playwright with Chromium.
 import { readFile, writeFile } from "node:fs/promises";
@@ -26,22 +25,27 @@ try {
   process.exit(1);
 }
 const qrSvg = await QRCode.toString(gameUrl, { type: "svg", errorCorrectionLevel: "Q", margin: 1, color: { dark: "#000000", light: "#ffffff" } });
-const template = await readFile(`${bannerDir}template.html`, "utf8");
-const html = template.replace("{{QR_SVG}}", qrSvg);
-await writeFile(`${bannerDir}banner.html`, html);
+const VARIANTS = [
+  { template: "template.html", html: "banner.html", name: "banner-9x13", width: 90, height: 130 },
+  { template: "template-landscape.html", html: "banner-landscape.html", name: "banner-13x9", width: 130, height: 90 },
+];
+for (const variant of VARIANTS) {
+  const template = await readFile(`${bannerDir}${variant.template}`, "utf8");
+  await writeFile(`${bannerDir}${variant.html}`, template.replace("{{QR_SVG}}", qrSvg));
+}
 await writeFile(`${bannerDir}qr.svg`, qrSvg);
 const { chromium } = require("playwright");
 const browser = await chromium.launch();
-const pageUrl = pathToFileURL(`${bannerDir}banner.html`).href;
 const MM_TO_PX = 96 / 25.4;
-async function render({ trim, pdfPath, pngPath }) {
-  const widthMm = trim ? 90 : 96;
-  const heightMm = trim ? 130 : 136;
+const BLEED = 3;
+async function render({ variant, trim, pdfPath, pngPath }) {
+  const widthMm = variant.width + (trim ? 0 : 2 * BLEED);
+  const heightMm = variant.height + (trim ? 0 : 2 * BLEED);
   const page = await browser.newPage({
     viewport: { width: Math.round(widthMm * MM_TO_PX), height: Math.round(heightMm * MM_TO_PX) },
     deviceScaleFactor: 300 / 96,
   });
-  await page.goto(pageUrl, { waitUntil: "networkidle" });
+  await page.goto(pathToFileURL(`${bannerDir}${variant.html}`).href, { waitUntil: "networkidle" });
   if (trim) await page.evaluate(() => document.documentElement.classList.add("trim"));
   await page.evaluate(() => document.fonts.ready);
   const fontOk = await page.evaluate(() => document.fonts.check('900 12mm "Noto Sans Georgian"', "მეხსიერება"));
@@ -50,7 +54,9 @@ async function render({ trim, pdfPath, pngPath }) {
   if (pngPath) await page.screenshot({ path: pngPath, clip: { x: 0, y: 0, width: widthMm * MM_TO_PX, height: heightMm * MM_TO_PX } });
   await page.close();
 }
-await render({ trim: true, pdfPath: `${bannerDir}banner-9x13.pdf`, pngPath: `${bannerDir}banner-9x13.png` });
-await render({ trim: false, pdfPath: `${bannerDir}banner-9x13-bleed.pdf` });
+for (const variant of VARIANTS) {
+  await render({ variant, trim: true, pdfPath: `${bannerDir}${variant.name}.pdf`, pngPath: `${bannerDir}${variant.name}.png` });
+  await render({ variant, trim: false, pdfPath: `${bannerDir}${variant.name}-bleed.pdf` });
+}
 await browser.close();
-console.log(`Banner built for ${gameUrl}`);
+console.log(`Banners built for ${gameUrl}`);

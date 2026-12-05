@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8">
+  <title>მეხსიერება - ბანერი 13x9</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@500;700;800;900&display=block" rel="stylesheet">
+  <style>
+    /* Trim size 130 x 90 mm (landscape). The sheet adds 3 mm bleed on every side (136 x 96 mm). */
+    @page { size: var(--page-w) var(--page-h); margin: 0; }
+    :root {
+      --bleed: 3mm;
+      --page-w: 136mm;
+      --page-h: 96mm;
+      --offset: 0mm;
+      --bg: #1b1230;
+      --bg-2: #33205c;
+      --pink: #f0386b;
+      --pink-soft: #f58fb3;
+      --yellow: #f6d83b;
+      --ink: #fff7f0;
+    }
+    html.trim { --page-w: 130mm; --page-h: 90mm; --offset: -3mm; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; width: var(--page-w); height: var(--page-h); overflow: hidden; }
+    body { font-family: "Noto Sans Georgian", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .sheet {
+      position: relative;
+      width: 136mm;
+      height: 96mm;
+      margin: var(--offset) 0 0 var(--offset);
+      background: radial-gradient(120% 80% at 50% 0%, var(--bg-2) 0%, var(--bg) 62%);
+      overflow: hidden;
+    }
+    .stars { position: absolute; inset: 0; }
+    .stars span { position: absolute; color: var(--yellow); line-height: 1; }
+    .trim-area {
+      position: absolute;
+      inset: var(--bleed);
+      padding: 6mm 7mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5mm;
+    }
+    .info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .title {
+      margin: 0;
+      font-size: 9.6mm;
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--pink-soft);
+      text-shadow: 0.6mm 0.6mm 0 var(--pink), 1.2mm 1.2mm 0 rgba(0, 0, 0, 0.3);
+    }
+    .subtitle {
+      margin: 1.3mm 0 0;
+      font-size: 3.05mm;
+      white-space: nowrap;
+      font-weight: 700;
+      color: rgba(255, 247, 240, 0.85);
+    }
+    .fan {
+      position: relative;
+      width: 52mm;
+      height: 18mm;
+      margin-top: 4.5mm;
+    }
+    .fan img {
+      position: absolute;
+      top: 1mm;
+      width: 16mm;
+      height: 16mm;
+      border-radius: 1.9mm;
+      object-fit: cover;
+      box-shadow: 0 0 0 0.5mm #fff, 0 1mm 2mm rgba(0, 0, 0, 0.45);
+    }
+    .fan img:nth-child(1) { left: 0; transform: rotate(-12deg); top: 2mm; }
+    .fan img:nth-child(2) { left: 12mm; transform: rotate(-4deg); }
+    .fan img:nth-child(3) { left: 24mm; transform: rotate(5deg); }
+    .fan img:nth-child(4) { left: 36mm; transform: rotate(13deg); top: 2mm; }
+    .cta {
+      margin-top: 5mm;
+      font-size: 4.4mm;
+      white-space: nowrap;
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--yellow);
+    }
+    .cta-sub {
+      margin-top: 1.2mm;
+      font-size: 2.9mm;
+      font-weight: 700;
+      color: rgba(255, 247, 240, 0.85);
+    }
+    .qr-card {
+      flex: none;
+      padding: 3mm;
+      background: #fff;
+      border-radius: 4mm;
+      box-shadow: 0 0 0 1mm var(--pink), 0 2mm 5mm rgba(0, 0, 0, 0.45);
+    }
+    .qr-card svg { display: block; width: 42mm; height: 42mm; }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="stars" aria-hidden="true">
+      <span style="left:7mm;top:9mm;font-size:3.6mm">✦</span>
+      <span style="left:76mm;top:8mm;font-size:3mm;color:#f58fb3">✦</span>
+      <span style="left:8mm;top:84mm;font-size:3mm;color:#f58fb3">✦</span>
+      <span style="left:74mm;top:86mm;font-size:3.6mm">✦</span>
+      <span style="left:126mm;top:8mm;font-size:3mm">✦</span>
+      <span style="left:127mm;top:86mm;font-size:2.6mm;color:#f58fb3">✦</span>
+    </div>
+    <div class="trim-area">
+      <div class="info">
+        <h1 class="title">მეხსიერება</h1>
+        <p class="subtitle">იპოვე ყველა წყვილი ერთ წუთში!</p>
+        <div class="fan" aria-hidden="true">
+          <img src="../assets/cards/06.png" alt="">
+          <img src="../assets/cards/04.png" alt="">
+          <img src="../assets/cards/03.png" alt="">
+          <img src="../assets/cards/12.png" alt="">
+        </div>
+        <div class="cta">დაასკანერე და ითამაშე</div>
+        <div class="cta-sub">მოხვდი ტოპ 10-ში!</div>
+      </div>
+      <div class="qr-card">{{QR_SVG}}</div>
+    </div>
+  </div>
+</body>
+</html>

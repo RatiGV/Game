@@ -15,12 +15,12 @@ function row(entry) {
   if (entry.isCurrentUser) {
     const you = document.createElement("span");
     you.className = "lb__you";
-    you.textContent = "You";
+    you.textContent = "შენ";
     name.append(" ", you);
   }
   const time = document.createElement("td");
   time.className = "lb__time";
-  time.textContent = `${formatSeconds(entry.completionTimeMs)}s`;
+  time.textContent = `${formatSeconds(entry.completionTimeMs)} წმ`;
   tr.append(rank, name, time);
   return tr;
 }

@@ -15,7 +15,7 @@
   --gap: clamp(6px, 1.1vw, 12px);
   --hud-h: 96px;
   --page-pad: clamp(10px, 2.4vw, 28px);
-  --font-ui: "Fredoka", "Noto Sans Georgian", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-ui: "Noto Sans Georgian", "Fredoka", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-ka: "Noto Sans Georgian", "Fredoka", system-ui, sans-serif;
   color-scheme: dark;
 }
@@ -86,8 +86,7 @@ body {
 .eyebrow {
   margin: 0 0 10px;
   font-size: 0.85rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: var(--yellow);
   text-align: center;
 }

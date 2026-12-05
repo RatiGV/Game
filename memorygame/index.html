@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ka">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Memory Match - მეხსიერება</title>
-  <meta name="description" content="Match all 12 pairs of Georgian lettering cards in 60 seconds.">
+  <title>მეხსიერება - იპოვე წყვილები</title>
+  <meta name="description" content="იპოვე ქართული ასოებით შექმნილი 12 წყვილი 60 წამში.">
   <meta name="theme-color" content="#1b1230">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,48 +18,48 @@
     <!-- Start screen -->
     <section id="start-screen" class="screen screen--start" aria-labelledby="start-title">
       <div class="panel panel--start">
-        <p class="eyebrow">24 cards · 12 pairs · 60 seconds</p>
+        <p class="eyebrow">24 ბარათი · 12 წყვილი · 60 წამი</p>
         <h1 id="start-title" class="title">
-          <span class="title__ka" lang="ka">მეხსიერება</span>
-          <span class="title__en">Memory Match</span>
+          <span class="title__ka">მეხსიერება</span>
+          <span class="title__en">იპოვე წყვილები</span>
         </h1>
         <form class="start-form" data-start-form novalidate>
-          <label class="field__label" for="player-name">Your name</label>
+          <label class="field__label" for="player-name">შენი სახელი</label>
           <div class="start-form__row">
-            <input id="player-name" class="field__input" data-name-input type="text" name="playerName" autocomplete="nickname" spellcheck="false" placeholder="Enter your name" aria-describedby="player-name-error" required>
-            <button class="btn btn--primary" type="submit" data-start-button disabled>Start Game</button>
+            <input id="player-name" class="field__input" data-name-input type="text" name="playerName" autocomplete="nickname" spellcheck="false" placeholder="შეიყვანე სახელი" aria-describedby="player-name-error" required>
+            <button class="btn btn--primary" type="submit" data-start-button disabled>თამაშის დაწყება</button>
           </div>
           <p id="player-name-error" class="field__error" data-name-error role="alert" aria-live="polite"></p>
         </form>
         <div class="lb lb--compact">
-          <h2 class="lb__title">Top 10</h2>
+          <h2 class="lb__title">ტოპ 10</h2>
           <table class="lb__table">
-            <thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Time</th></tr></thead>
+            <thead><tr><th scope="col">ადგილი</th><th scope="col">მოთამაშე</th><th scope="col">დრო</th></tr></thead>
             <tbody data-start-leaderboard></tbody>
           </table>
-          <p class="lb__empty" data-start-leaderboard-empty>No finished runs yet. Be the first!</p>
+          <p class="lb__empty" data-start-leaderboard-empty>ჯერ არავის დაუსრულებია თამაში. იყავი პირველი!</p>
         </div>
       </div>
     </section>
     <!-- Game screen -->
-    <section id="game-screen" class="screen screen--game" aria-label="Game board" hidden>
+    <section id="game-screen" class="screen screen--game" aria-label="სათამაშო დაფა" hidden>
       <div class="game">
         <header class="hud">
           <div class="hud__row">
             <div class="hud__item">
-              <span class="hud__label">Player</span>
+              <span class="hud__label">მოთამაშე</span>
               <span class="hud__value hud__value--name" data-hud-player></span>
             </div>
             <div class="hud__item hud__item--center timer" data-timer>
-              <span class="hud__label">Time left</span>
-              <span class="timer__seconds" data-timer-seconds aria-live="off">60s</span>
+              <span class="hud__label">დარჩენილი დრო</span>
+              <span class="timer__seconds" data-timer-seconds aria-live="off">60 წმ</span>
             </div>
             <div class="hud__item hud__item--end">
-              <span class="hud__label">Pairs</span>
+              <span class="hud__label">წყვილები</span>
               <span class="hud__value" data-hud-pairs>0 / 12</span>
             </div>
           </div>
-          <div class="timer__track" data-timer-track role="progressbar" aria-label="Time remaining in seconds" aria-valuemin="0" aria-valuemax="60" aria-valuenow="60">
+          <div class="timer__track" data-timer-track role="progressbar" aria-label="დარჩენილი დრო წამებში" aria-valuemin="0" aria-valuemax="60" aria-valuenow="60">
             <div class="timer__bar" data-timer-bar></div>
           </div>
         </header>
@@ -76,16 +76,16 @@
           <p class="result__note" data-result-note hidden></p>
         </div>
         <div class="result__actions">
-          <button class="btn btn--primary" type="button" data-play-again>Play Again</button>
-          <button class="btn btn--ghost" type="button" data-change-player>Change Player</button>
+          <button class="btn btn--primary" type="button" data-play-again>თავიდან თამაში</button>
+          <button class="btn btn--ghost" type="button" data-change-player>მოთამაშის შეცვლა</button>
         </div>
         <div class="lb">
-          <h3 class="lb__title">Leaderboard</h3>
+          <h3 class="lb__title">რეიტინგი</h3>
           <table class="lb__table">
-            <thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Time</th></tr></thead>
+            <thead><tr><th scope="col">ადგილი</th><th scope="col">მოთამაშე</th><th scope="col">დრო</th></tr></thead>
             <tbody data-result-leaderboard></tbody>
           </table>
-          <p class="lb__empty" data-result-leaderboard-empty>No finished runs yet.</p>
+          <p class="lb__empty" data-result-leaderboard-empty>ჯერ არავის დაუსრულებია თამაში.</p>
         </div>
       </div>
     </section>

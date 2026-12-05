@@ -10,10 +10,10 @@ export function normalizePlayerName(raw) {
   const name = typeof raw === "string" ? raw.trim() : "";
   const length = Array.from(name).length;
   if (length < PLAYER_NAME_MIN) {
-    return { valid: false, name, error: "Please enter your name." };
+    return { valid: false, name, error: "გთხოვ, შეიყვანე სახელი." };
   }
   if (length > PLAYER_NAME_MAX) {
-    return { valid: false, name, error: `Name must be ${PLAYER_NAME_MAX} characters or fewer.` };
+    return { valid: false, name, error: `სახელი უნდა შეიცავდეს მაქსიმუმ ${PLAYER_NAME_MAX} სიმბოლოს.` };
   }
   return { valid: true, name, error: null };
 }

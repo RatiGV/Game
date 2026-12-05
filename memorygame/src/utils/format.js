@@ -2,7 +2,7 @@
 export function formatSeconds(ms) {
   return (ms / 1000).toFixed(1);
 }
-/** Remaining time for the countdown: 60000 -> "60s", 1 -> "1s", 0 -> "0s" */
+/** Remaining time for the countdown: 60000 -> "60 წმ", 1 -> "1 წმ", 0 -> "0 წმ" */
 export function formatCountdown(remainingMs) {
-  return `${Math.ceil(Math.max(0, remainingMs) / 1000)}s`;
+  return `${Math.ceil(Math.max(0, remainingMs) / 1000)} წმ`;
 }

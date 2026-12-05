@@ -220,10 +220,10 @@ describe("GameController", () => {
 describe("format", () => {
   it("formats finish time with one decimal and the countdown in whole seconds", () => {
     assert.equal(formatSeconds(34200), "34.2");
-    assert.equal(formatCountdown(60000), "60s");
-    assert.equal(formatCountdown(59001), "60s");
-    assert.equal(formatCountdown(59000), "59s");
-    assert.equal(formatCountdown(1), "1s");
-    assert.equal(formatCountdown(0), "0s");
+    assert.equal(formatCountdown(60000), "60 წმ");
+    assert.equal(formatCountdown(59001), "60 წმ");
+    assert.equal(formatCountdown(59000), "59 წმ");
+    assert.equal(formatCountdown(1), "1 წმ");
+    assert.equal(formatCountdown(0), "0 წმ");
   });
 });

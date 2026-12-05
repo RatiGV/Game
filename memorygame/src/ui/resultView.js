@@ -35,18 +35,18 @@ export function createResultView(root, { onPlayAgain, onChangePlayer }) {
       panel.classList.toggle("is-won", won);
       panel.classList.toggle("is-lost", !won);
       if (won) {
-        title.textContent = `Well done, ${playerName}!`;
-        message.textContent = `Finished in ${formatSeconds(completionTimeMs)} seconds`;
+        title.textContent = `ყოჩაღ, ${playerName}!`;
+        message.textContent = `დაასრულე ${formatSeconds(completionTimeMs)} წამში`;
         rankEl.hidden = view.userRank == null;
-        rankEl.textContent = view.userRank == null ? "" : `Rank #${view.userRank}`;
+        rankEl.textContent = view.userRank == null ? "" : `ადგილი #${view.userRank}`;
       } else {
-        title.textContent = "Time's Up!";
-        message.textContent = `You matched ${matchedPairs} of ${totalPairs} pairs`;
+        title.textContent = "დრო ამოიწურა!";
+        message.textContent = `იპოვე ${matchedPairs} წყვილი ${totalPairs}-დან`;
         rankEl.hidden = true;
         rankEl.textContent = "";
       }
       note.hidden = !saveFailed;
-      note.textContent = saveFailed ? "Your time could not be saved to the leaderboard." : "";
+      note.textContent = saveFailed ? "შენი შედეგის შენახვა ვერ მოხერხდა." : "";
       renderLeaderboard(tbody, view, empty);
     },
     focus() {

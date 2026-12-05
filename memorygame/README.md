@@ -1,6 +1,6 @@
 # Memory Match - მეხსიერება
 
-A 24-card (12 pairs) memory game with a 60-second countdown, a right-to-left shrinking timer bar, completion-time tracking and a Top 10 + contextual-rank leaderboard.
+A Georgian-language 24-card (12 pairs) memory game with a 60-second countdown, a right-to-left shrinking timer bar, completion-time tracking and a Top 10 + contextual-rank leaderboard.
 
 Plain HTML, CSS and ES modules. No build step and no runtime dependencies.
 
@@ -59,5 +59,6 @@ Edit `src/config/cards.js` only. Each entry needs a unique `pairId`, a `label` (
 
 ## Notes
 
+- All interface text is in Georgian. Strings live in `index.html` and the views under `src/ui/`; time is shown in seconds as `წმ`.
 - The separator (`•••`) follows the reference `buildLeaderboardView` logic: it only appears when there is a gap between #10 and the window. At rank #13 the window is #11-#15, which already follows #10, so no separator is shown. From rank #14 on, it is.
 - Timing is drift-free: remaining time is computed from `performance.now()` on every animation frame, and a click after time has run out counts as a loss even if the frame has not fired yet.

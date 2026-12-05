@@ -97,7 +97,7 @@ export function createGameView(root, { backImageUrl = "", durationMs, onFlip, re
       const faceUp = card.isFlipped || card.isMatched;
       el.classList.toggle("is-flipped", faceUp);
       el.classList.toggle("is-matched", card.isMatched);
-      el.setAttribute("aria-label", card.isMatched ? `${card.label}, matched` : faceUp ? card.label : "Hidden card");
+      el.setAttribute("aria-label", card.isMatched ? `${card.label}, ნაპოვნია` : faceUp ? card.label : "დახურული ბარათი");
       el.setAttribute("aria-disabled", card.isMatched ? "true" : "false");
     }
     if (event && event.cardIds) {

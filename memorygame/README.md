@@ -57,15 +57,15 @@ Edit `src/config/cards.js` only. Each entry needs a unique `pairId`, a `label` (
 - `?resetLeaderboard=1` wipes the leaderboard
 - or set `devSeed: true` in `src/config/app.js`
 
-## Table banners (9 x 13 cm portrait, 13 x 9 cm landscape)
+## Table banners (9 x 13 cm portrait, 13 x 9 cm and 12.5 x 9 cm landscape)
 
 Printable banners with a QR code to the game, in `banner/`:
 
-- `banner-9x13.pdf` / `banner-13x9.pdf` - exact trim size, for home or photo printing (print at 100% / "actual size")
-- `banner-9x13-bleed.pdf` / `banner-13x9-bleed.pdf` - with 3 mm bleed, for print shops
-- `banner-9x13.png` / `banner-13x9.png` - trim size at 300 dpi
+- `banner-9x13.pdf` / `banner-13x9.pdf` / `banner-12.5x9.pdf` - exact trim size, for home or photo printing (print at 100% / "actual size")
+- `banner-9x13-bleed.pdf` / `banner-13x9-bleed.pdf` / `banner-12.5x9-bleed.pdf` - with 3 mm bleed, for print shops
+- `banner-9x13.png` / `banner-13x9.png` / `banner-12.5x9.png` - trim size at 300 dpi
 
-The banners show no link text, only the QR code. Designs: `banner/template.html` (portrait) and `banner/template-landscape.html` (landscape).
+The banners show no link text, only the QR code. Designs: `banner/template.html` (portrait) and `banner/template-landscape.html` (landscape, both sizes).
 
 The QR points to `https://ratigv.github.io/Game/memorygame/` (GitHub Pages). To point it somewhere else, rebuild:
 

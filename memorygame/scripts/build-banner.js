@@ -3,7 +3,7 @@
 //   npm run banner                                  (uses the default URL below)
 //   npm run banner -- --url=https://example.com/memorygame/
 //
-// Outputs in banner/, for portrait (9x13) and landscape (13x9):
+// Outputs in banner/, for portrait (9x13) and landscape (13x9 and 12.5x9):
 //   banner-9x13.pdf / banner-13x9.pdf              exact trim size (home / photo printing)
 //   banner-9x13-bleed.pdf / banner-13x9-bleed.pdf  with 3 mm bleed (print shops)
 //   banner-9x13.png / banner-13x9.png              trim size at 300 dpi
@@ -28,10 +28,11 @@ const qrSvg = await QRCode.toString(gameUrl, { type: "svg", errorCorrectionLevel
 const VARIANTS = [
   { template: "template.html", html: "banner.html", name: "banner-9x13", width: 90, height: 130 },
   { template: "template-landscape.html", html: "banner-landscape.html", name: "banner-13x9", width: 130, height: 90 },
+  { template: "template-landscape.html", html: "banner-landscape-12.5x9.html", name: "banner-12.5x9", width: 125, height: 90 },
 ];
 for (const variant of VARIANTS) {
   const template = await readFile(`${bannerDir}${variant.template}`, "utf8");
-  await writeFile(`${bannerDir}${variant.html}`, template.replace("{{QR_SVG}}", qrSvg));
+  await writeFile(`${bannerDir}${variant.html}`, template.replace("{{QR_SVG}}", qrSvg).replaceAll("{{TRIM_W}}", String(variant.width)).replaceAll("{{TRIM_H}}", String(variant.height)));
 }
 await writeFile(`${bannerDir}qr.svg`, qrSvg);
 const { chromium } = require("playwright");

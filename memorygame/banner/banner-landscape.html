@@ -2,17 +2,19 @@
 <html lang="ka">
 <head>
   <meta charset="utf-8">
-  <title>მეხსიერება - ბანერი 13x9</title>
+  <title>მეხსიერება - ბანერი 130x90 მმ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@500;700;800;900&display=block" rel="stylesheet">
   <style>
-    /* Trim size 130 x 90 mm (landscape). The sheet adds 3 mm bleed on every side (136 x 96 mm). */
+    /* Landscape. Trim size comes from the build script; the sheet adds 3 mm bleed on every side. */
     @page { size: var(--page-w) var(--page-h); margin: 0; }
     :root {
       --bleed: 3mm;
-      --page-w: 136mm;
-      --page-h: 96mm;
+      --trim-w: 130mm;
+      --trim-h: 90mm;
+      --page-w: calc(var(--trim-w) + 2 * var(--bleed));
+      --page-h: calc(var(--trim-h) + 2 * var(--bleed));
       --offset: 0mm;
       --bg: #1b1230;
       --bg-2: #33205c;
@@ -21,14 +23,14 @@
       --yellow: #f6d83b;
       --ink: #fff7f0;
     }
-    html.trim { --page-w: 130mm; --page-h: 90mm; --offset: -3mm; }
+    html.trim { --page-w: var(--trim-w); --page-h: var(--trim-h); --offset: -3mm; }
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; width: var(--page-w); height: var(--page-h); overflow: hidden; }
     body { font-family: "Noto Sans Georgian", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .sheet {
       position: relative;
-      width: 136mm;
-      height: 96mm;
+      width: calc(var(--trim-w) + 2 * var(--bleed));
+      height: calc(var(--trim-h) + 2 * var(--bleed));
       margin: var(--offset) 0 0 var(--offset);
       background: radial-gradient(120% 80% at 50% 0%, var(--bg-2) 0%, var(--bg) 62%);
       overflow: hidden;
@@ -117,8 +119,8 @@
       <span style="left:76mm;top:8mm;font-size:3mm;color:#f58fb3">✦</span>
       <span style="left:8mm;top:84mm;font-size:3mm;color:#f58fb3">✦</span>
       <span style="left:74mm;top:86mm;font-size:3.6mm">✦</span>
-      <span style="left:126mm;top:8mm;font-size:3mm">✦</span>
-      <span style="left:127mm;top:86mm;font-size:2.6mm;color:#f58fb3">✦</span>
+      <span style="right:7mm;top:8mm;font-size:3mm">✦</span>
+      <span style="right:6mm;top:86mm;font-size:2.6mm;color:#f58fb3">✦</span>
     </div>
     <div class="trim-area">
       <div class="info">

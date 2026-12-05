@@ -1,4 +1,4 @@
-import { formatCountdown } from "../utils/format.js";
+import { formatCountdown } from "../utils/format.js?v=20261205-1951";
 const WARNING_THRESHOLD_MS = 10000;
 function createCardElement(card, backImageUrl) {
   const button = document.createElement("button");

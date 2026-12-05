@@ -1,5 +1,5 @@
-import { formatSeconds } from "../utils/format.js";
-import { renderLeaderboard } from "./leaderboardTable.js";
+import { formatSeconds } from "../utils/format.js?v=20261205-1951";
+import { renderLeaderboard } from "./leaderboardTable.js?v=20261205-1951";
 /**
  * Result screen: banner (win or timeout), Play Again / Change Player and the
  * ranked leaderboard.
@@ -26,7 +26,7 @@ export function createResultView(root, { onPlayAgain, onChangePlayer }) {
      *   completionTimeMs?: number | null,
      *   matchedPairs: number,
      *   totalPairs: number,
-     *   view: import("../services/leaderboard.js").LeaderboardView,
+     *   view: import("../services/leaderboard.js?v=20261205-1951").LeaderboardView,
      *   saveFailed?: boolean,
      * }} result
      */

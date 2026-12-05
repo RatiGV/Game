@@ -1,5 +1,5 @@
-import { PAIR_COUNT } from "./constants.js";
-import { shuffle } from "./shuffle.js";
+import { PAIR_COUNT } from "./constants.js?v=20261205-1951";
+import { shuffle } from "./shuffle.js?v=20261205-1951";
 /**
  * @typedef {{ pairId: string, label: string, imageUrl?: string }} CardDefinition
  * @typedef {{ instanceId: string, pairId: string, label: string, imageUrl?: string,

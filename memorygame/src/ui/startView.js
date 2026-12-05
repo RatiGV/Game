@@ -1,5 +1,5 @@
-import { normalizePlayerName } from "../game/playerName.js";
-import { renderLeaderboard } from "./leaderboardTable.js";
+import { normalizePlayerName } from "../game/playerName.js?v=20261205-1951";
+import { renderLeaderboard } from "./leaderboardTable.js?v=20261205-1951";
 /**
  * Start screen: name input + Start button (Enter also starts).
  * @param {HTMLElement} root

@@ -71,6 +71,16 @@ The repository is deployed with cPanel Git Version Control into `public_html/gam
 chmod 755 games && find games/memorygame -type d -exec chmod 755 {} + && find games/memorygame -type f -exec chmod 644 {} +
 ```
 
+## Updating the live game
+
+The site-wide Apache rules cache JS/CSS for 180 days. `memorygame/.htaccess` makes browsers re-check the game files on every visit, and every module import carries a version query (`?v=...`). After changing game files, run:
+
+```bash
+npm run bump
+```
+
+This stamps a new version on all imports so phones that cached an older build download the new files. Commit, push, then "Update from Remote" in cPanel.
+
 ## Table banners (9 x 13 cm portrait, 13 x 9 cm and 12.5 x 9 cm landscape)
 
 Printable banners with a QR code to the game, in `banner/`:

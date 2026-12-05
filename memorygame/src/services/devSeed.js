@@ -26,7 +26,7 @@ const MOCK_RUNS = [
   ["Tornike", 57880],
 ];
 export const SEED_ID_PREFIX = "seed-";
-/** @returns {import("./leaderboard.js").LeaderboardEntry[]} */
+/** @returns {import("./leaderboard.js?v=20261205-1951").LeaderboardEntry[]} */
 export function createMockEntries() {
   return MOCK_RUNS.map(([playerName, completionTimeMs], idx) => ({
     id: `${SEED_ID_PREFIX}${String(idx + 1).padStart(2, "0")}`,

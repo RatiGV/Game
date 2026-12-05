@@ -1,4 +1,4 @@
-import { formatSeconds } from "../utils/format.js";
+import { formatSeconds } from "../utils/format.js?v=20261205-1951";
 function row(entry) {
   const tr = document.createElement("tr");
   tr.className = "lb__row";
@@ -37,7 +37,7 @@ function separatorRow() {
 /**
  * Renders a LeaderboardView (Top 10 + optional separator + window) into a tbody.
  * @param {HTMLTableSectionElement} tbody
- * @param {import("../services/leaderboard.js").LeaderboardView} view
+ * @param {import("../services/leaderboard.js?v=20261205-1951").LeaderboardView} view
  * @param {HTMLElement} [emptyEl] shown when there are no entries
  */
 export function renderLeaderboard(tbody, view, emptyEl) {

@@ -1,4 +1,4 @@
-import { isValidEntry } from "./leaderboard.js";
+import { isValidEntry } from "./leaderboard.js?v=20261205-1951";
 /**
  * Shared leaderboard stored on the server (api/leaderboard.php).
  * Implements the same adapter contract as LocalStorageAdapter. The server

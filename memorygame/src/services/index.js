@@ -1,7 +1,7 @@
-import { APP_CONFIG } from "../config/app.js";
-import { ApiAdapter } from "./apiAdapter.js";
-import { seedLeaderboard, unseedLeaderboard } from "./devSeed.js";
-import { LeaderboardService, LocalStorageAdapter } from "./leaderboard.js";
+import { APP_CONFIG } from "../config/app.js?v=20261205-1951";
+import { ApiAdapter } from "./apiAdapter.js?v=20261205-1951";
+import { seedLeaderboard, unseedLeaderboard } from "./devSeed.js?v=20261205-1951";
+import { LeaderboardService, LocalStorageAdapter } from "./leaderboard.js?v=20261205-1951";
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]", ""]);
 /**
  * Picks "api" or "local" storage from the config and an optional ?storage= override.

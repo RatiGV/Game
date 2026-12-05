@@ -1,6 +1,6 @@
-import { GAME_DURATION_MS, MISMATCH_DELAY_MS } from "./constants.js";
-import { createDeck } from "./deck.js";
-import { normalizePlayerName } from "./playerName.js";
+import { GAME_DURATION_MS, MISMATCH_DELAY_MS } from "./constants.js?v=20261205-1951";
+import { createDeck } from "./deck.js?v=20261205-1951";
+import { normalizePlayerName } from "./playerName.js?v=20261205-1951";
 export const GameStatus = Object.freeze({
   IDLE: "idle",
   PLAYING: "playing",
@@ -31,7 +31,7 @@ export class GameController {
   #totalPairs;
   /**
    * @param {{
-   *   manifest: import("./deck.js").CardDefinition[],
+   *   manifest: import("./deck.js?v=20261205-1951").CardDefinition[],
    *   now?: () => number,
    *   setTimer?: (fn: () => void, ms: number) => unknown,
    *   clearTimer?: (id: unknown) => void,

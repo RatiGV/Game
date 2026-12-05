@@ -1,4 +1,4 @@
-import { PLAYER_NAME_MAX, PLAYER_NAME_MIN } from "./constants.js";
+import { PLAYER_NAME_MAX, PLAYER_NAME_MIN } from "./constants.js?v=20261205-1951";
 /**
  * Trims and validates a player name (1-24 characters after trimming).
  * Length is counted in user-perceived characters, so Georgian letters and

@@ -65,14 +65,12 @@ function setMessage(text = "", withPlayerButton = false) {
 function handleUnavailable() {
   stage.classList.remove("is-playing");
   playButton.disabled = false;
-  setMessage("ეს სიმღერა ვერ ჩაირთო. სცადე თავიდან ან გამოტოვე.");
-  $("skip").hidden = false;
+  setMessage("ეს სიმღერა ვერ ჩაირთო. სცადე თავიდან ან გადადი შემდეგზე.");
 }
 function playClip() {
   setCovered(true);
   setProgress(0);
   setMessage("იტვირთება...");
-  $("skip").hidden = true;
   playButton.disabled = true;
   player.playClip(game.current, CLIP_SECONDS, {
     onProgress(seconds) {
@@ -90,18 +88,20 @@ function playClip() {
     },
     onSlow() {
       playButton.disabled = false;
-      $("skip").hidden = false;
       setMessage("სიმღერა ჯერ არ ჩართულა. თუ ტელეფონი ბლოკავს ხმას, გახსენი პლეერი და იქ დააჭირე ჩართვას.", true);
     },
     onError: handleUnavailable,
   });
 }
 function renderRound() {
+  stage.classList.remove("is-playing");
   const song = game.current;
   const category = CATEGORIES.find((item) => item.id === song.category);
   $("round").textContent = `${game.index + 1} / ${game.total}`;
   $("category").textContent = `${category.icon} ${category.label}`;
   $("hits").textContent = game.hits;
+  $("previous").disabled = !game.hasPrevious;
+  $("next").disabled = !game.hasNext;
   $("guess-actions").hidden = false;
   $("mark-actions").hidden = true;
   $("answer").hidden = true;
@@ -118,7 +118,6 @@ function reveal() {
   stage.classList.remove("is-playing");
   setCovered(false);
   setMessage();
-  $("skip").hidden = true;
   $("answer-title").textContent = song.title;
   $("answer-artist").textContent = song.artist;
   $("answer").hidden = false;
@@ -127,10 +126,18 @@ function reveal() {
   $("hit").focus();
   player.playFull(song, () => setMessage("ვიდეო ვერ ჩაირთო."));
 }
-function next(answer) {
+function goPrevious() {
+  game.previous();
+  renderRound();
+}
+function goNext() {
+  game.next();
+  renderRound();
+}
+function mark(answer) {
   game.answer(answer);
-  if (game.finished) finish();
-  else renderRound();
+  if (game.hasNext) goNext();
+  else finish();
 }
 function finish() {
   player.stop();
@@ -145,9 +152,10 @@ showPlayerButton.addEventListener("click", () => {
   showPlayerButton.hidden = true;
 });
 $("reveal").addEventListener("click", reveal);
-$("hit").addEventListener("click", () => next(Answer.HIT));
-$("miss").addEventListener("click", () => next(Answer.MISS));
-$("skip").addEventListener("click", () => next(Answer.SKIPPED));
+$("hit").addEventListener("click", () => mark(Answer.HIT));
+$("miss").addEventListener("click", () => mark(Answer.MISS));
+$("previous").addEventListener("click", goPrevious);
+$("next").addEventListener("click", goNext);
 $("finish").addEventListener("click", finish);
 $("again").addEventListener("click", startGame);
 $("change").addEventListener("click", () => showScreen("start"));

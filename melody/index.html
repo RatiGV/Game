@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- YouTube refuses to play embedded videos when the page sends no referrer. -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>გამოიცანი მელოდია</title>
+  <meta name="description" content="მოუსმინე სიმღერის პირველ 5 წამს და გამოიცანი მელოდია.">
+  <meta name="theme-color" content="#1b1230">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <main class="app">
+    <!-- Start screen -->
+    <section id="start-screen" class="panel">
+      <h1 class="title">გამოიცანი მელოდია</h1>
+      <p class="lead">მოუსმინე სიმღერის პირველ 5 წამს და გამოიცანი</p>
+      <form data-start-form>
+        <fieldset class="picker">
+          <legend class="picker__legend">აირჩიე კატეგორია</legend>
+          <label class="chip chip--all">
+            <input type="checkbox" data-all checked>
+            <span class="chip__icon" aria-hidden="true">🎵</span>
+            <span class="chip__label">ყველა სიმღერა</span>
+            <span class="chip__count" data-all-count></span>
+          </label>
+          <div class="picker__grid" data-categories></div>
+        </fieldset>
+        <button class="btn btn--primary btn--wide" type="submit" data-start></button>
+      </form>
+      <template data-category-template>
+        <label class="chip">
+          <input type="checkbox" checked>
+          <span class="chip__icon" aria-hidden="true"></span>
+          <span class="chip__label"></span>
+          <span class="chip__count"></span>
+        </label>
+      </template>
+    </section>
+    <!-- Game screen -->
+    <section id="game-screen" class="panel" aria-label="თამაში" hidden>
+      <header class="hud">
+        <div><span class="hud__label">სიმღერა</span><strong data-round></strong></div>
+        <div><span class="hud__label">კატეგორია</span><strong data-category></strong></div>
+        <div><span class="hud__label">გამოცნობილი</span><strong data-hits></strong></div>
+      </header>
+      <div class="stage" data-stage>
+        <div class="stage__video" data-video><div id="yt-player"></div></div>
+        <div class="stage__cover">
+          <div class="disc"><span class="disc__count" data-count>5</span></div>
+        </div>
+      </div>
+      <div class="answer" data-answer hidden>
+        <h2 class="answer__title" data-answer-title></h2>
+        <p class="answer__artist" data-answer-artist></p>
+      </div>
+      <p class="message" data-message role="status"></p>
+      <button class="btn btn--ghost btn--wide" type="button" data-show-player hidden>პლეერის გახსნა</button>
+      <div class="actions" data-guess-actions>
+        <button class="btn btn--ghost" type="button" data-play></button>
+        <button class="btn btn--primary" type="button" data-reveal>პასუხის ნახვა</button>
+      </div>
+      <div class="actions" data-mark-actions hidden>
+        <button class="btn btn--good" type="button" data-hit>✓ გამოიცნეს</button>
+        <button class="btn btn--ghost" type="button" data-miss>✗ ვერ გამოიცნეს</button>
+      </div>
+      <div class="footer">
+        <button class="link" type="button" data-skip hidden>გამოტოვება</button>
+        <button class="link" type="button" data-finish>თამაშის დასრულება</button>
+      </div>
+    </section>
+    <!-- Result screen -->
+    <section id="result-screen" class="panel panel--result" hidden>
+      <h2 class="title">თამაში დასრულდა</h2>
+      <p class="lead">გამოცნობილი სიმღერები</p>
+      <p class="score" data-score></p>
+      <div class="actions">
+        <button class="btn btn--primary" type="button" data-again>თავიდან თამაში</button>
+        <button class="btn btn--ghost" type="button" data-change>კატეგორიის შეცვლა</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

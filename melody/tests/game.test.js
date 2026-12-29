@@ -22,26 +22,42 @@ describe("MelodyGame", () => {
   it("plays every song once when all categories are chosen", () => {
     const game = new MelodyGame(SONGS, ids);
     const seen = new Set();
-    while (!game.finished) {
+    for (let i = 0; i < game.total; i += 1) {
       seen.add(game.current);
       game.answer(Answer.HIT);
+      game.next();
     }
     assert.equal(seen.size, 50);
     assert.equal(game.hits, 50);
-    assert.equal(game.current, null);
+    assert.equal(game.hasNext, false);
   });
   it("plays only the chosen categories", () => {
     const game = new MelodyGame(SONGS, ["georgian", "newyear"]);
     assert.equal(game.total, countByCategory(SONGS, "georgian") + countByCategory(SONGS, "newyear"));
     assert.ok(game.playlist.every((song) => ["georgian", "newyear"].includes(song.category)));
   });
-  it("counts hits and leaves unavailable songs out of the score", () => {
+  it("moves back and forth and stops at both ends", () => {
+    const game = new MelodyGame(SONGS, ["series"]);
+    const first = game.current;
+    game.previous();
+    assert.equal(game.index, 0);
+    game.next();
+    assert.notEqual(game.current, first);
+    game.previous();
+    assert.equal(game.current, first);
+    for (let i = 0; i < game.total + 5; i += 1) game.next();
+    assert.equal(game.index, game.total - 1);
+  });
+  it("replaces a mark and leaves passed-over songs out of the score", () => {
     const game = new MelodyGame(SONGS, ids);
     game.answer(Answer.HIT);
+    game.next();
+    game.next();
     game.answer(Answer.MISS);
-    game.answer(Answer.SKIPPED);
     assert.equal(game.hits, 1);
     assert.equal(game.played, 2);
-    assert.equal(game.index, 3);
+    game.answer(Answer.HIT);
+    assert.equal(game.hits, 2);
+    assert.equal(game.played, 2);
   });
 });
